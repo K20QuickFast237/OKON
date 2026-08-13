@@ -1,0 +1,1011 @@
+<!DOCTYPE html>
+<html lang="fr" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UBTA - Univers Biblique de Théologie Authentique</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700;800;900&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        ubtaBlue: '#0a192f',
+                        ubtaDarkBlue: '#030a16',
+                        ubtaGold: '#d97706',
+                        ubtaGoldLight: '#f59e0b',
+                        ubtaGoldAccent: '#fbbf24',
+                        ubtaCardBg: '#0f223d',
+                    },
+                    fontFamily: {
+                        cinzel: ['Cinzel', 'serif'],
+                        sans: ['Inter', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .gold-gradient-text {
+            background: linear-gradient(135deg, #fef08a 0%, #f59e0b 50%, #b45309 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .gold-border-gradient {
+            border-image: linear-gradient(to right, #f59e0b, #fbbf24, #d97706) 1;
+        }
+        .hero-bg {
+            background: radial-gradient(circle at 50% 30%, #1e3a8a 0%, #0a192f 60%, #020617 100%);
+        }
+        .glass-card {
+            background: rgba(15, 34, 61, 0.75);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(217, 119, 6, 0.2);
+        }
+        .glass-card:hover {
+            border-color: rgba(245, 158, 11, 0.5);
+        }
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0a192f;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #d97706;
+            border-radius: 4px;
+        }
+    </style>
+</head>
+<body class="bg-ubtaDarkBlue text-slate-100 font-sans antialiased selection:bg-ubtaGold selection:text-ubtaDarkBlue">
+
+    <!-- Toast Notification Container -->
+    <div id="toast" class="fixed bottom-5 right-5 z-50 transform translate-y-20 opacity-0 transition-all duration-300 bg-emerald-600 text-white px-5 py-3 rounded-xl shadow-2xl flex items-center space-x-3 pointer-events-none">
+        <i class="fa-solid fa-circle-check text-xl"></i>
+        <span id="toast-message" class="font-medium">Notification</span>
+    </div>
+
+    <!-- Navigation Bar -->
+    <header class="sticky top-0 z-40 bg-ubtaBlue/90 backdrop-blur-md border-b border-ubtaGold/20 transition-all">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <!-- Logo & Brand Name -->
+                <a href="#" class="flex items-center space-x-3 group">
+                    <div class="w-12 h-12 rounded-full bg-gradient-to-tr from-amber-600 via-amber-400 to-yellow-200 p-[2px] shadow-lg shadow-amber-500/20 group-hover:scale-105 transition-transform">
+                        <div class="w-full h-full bg-ubtaBlue rounded-full flex items-center justify-center">
+                            <i class="fa-solid fa-book-bible text-amber-400 text-xl"></i>
+                        </div>
+                    </div>
+                    <div>
+                        <span class="font-cinzel font-bold text-xl tracking-wider text-amber-400 block leading-none">UBTA</span>
+                        <span class="text-[10px] text-slate-300 tracking-widest uppercase block mt-1 font-semibold">Théologie Authentique</span>
+                    </div>
+                </a>
+
+                <!-- Desktop Nav Links -->
+                <nav class="hidden md:flex items-center space-x-8 text-sm font-medium">
+                    <a href="#accueil" class="hover:text-amber-400 transition-colors text-slate-200">Accueil</a>
+                    <a href="#piliers" class="hover:text-amber-400 transition-colors text-slate-200">Devise</a>
+                    <a href="#diplomes" class="hover:text-amber-400 transition-colors text-slate-200">Cursus</a>
+                    <a href="#programme" class="hover:text-amber-400 transition-colors text-slate-200">Programmes</a>
+                    <a href="#vision" class="hover:text-amber-400 transition-colors text-slate-200">Vision</a>
+                    <a href="#fondateur" class="hover:text-amber-400 transition-colors text-slate-200">Fondateur</a>
+                    <a href="#contact" class="hover:text-amber-400 transition-colors text-slate-200">Contact</a>
+                </nav>
+
+                <!-- CTA Header Buttons -->
+                <div class="hidden lg:flex items-center space-x-4">
+                    <a href="https://wa.me/237676685017" target="_blank" class="px-4 py-2 rounded-xl bg-emerald-600/20 border border-emerald-500/40 text-emerald-400 hover:bg-emerald-600 hover:text-white text-xs font-semibold uppercase tracking-wider transition-all flex items-center space-x-2">
+                        <i class="fa-brands fa-whatsapp text-sm"></i>
+                        <span>WhatsApp</span>
+                    </a>
+                    <button onclick="openRegisterModal()" class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-amber-500 via-yellow-500 to-amber-600 text-ubtaDarkBlue font-bold text-xs uppercase tracking-wider hover:brightness-110 transition-all shadow-md shadow-amber-500/20">
+                        S'inscrire
+                    </button>
+                </div>
+
+                <!-- Mobile Menu Button -->
+                <div class="md:hidden flex items-center">
+                    <button id="mobile-menu-btn" onclick="toggleMobileMenu()" class="text-slate-300 hover:text-white focus:outline-none p-2">
+                        <i class="fa-solid fa-bars text-2xl" id="menu-icon"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Dropdown Menu -->
+        <div id="mobile-menu" class="hidden md:hidden bg-ubtaBlue border-b border-ubtaGold/20 px-4 pt-2 pb-6 space-y-3">
+            <a href="#accueil" onclick="toggleMobileMenu()" class="block py-2 text-slate-200 hover:text-amber-400">Accueil</a>
+            <a href="#piliers" onclick="toggleMobileMenu()" class="block py-2 text-slate-200 hover:text-amber-400">Devise & Valeurs</a>
+            <a href="#diplomes" onclick="toggleMobileMenu()" class="block py-2 text-slate-200 hover:text-amber-400">Diplômes & Niveaux</a>
+            <a href="#programme" onclick="toggleMobileMenu()" class="block py-2 text-slate-200 hover:text-amber-400">Programme des Cours</a>
+            <a href="#vision" onclick="toggleMobileMenu()" class="block py-2 text-slate-200 hover:text-amber-400">Vision Biblique</a>
+            <a href="#fondateur" onclick="toggleMobileMenu()" class="block py-2 text-slate-200 hover:text-amber-400">Le Fondateur</a>
+            <a href="#contact" onclick="toggleMobileMenu()" class="block py-2 text-slate-200 hover:text-amber-400">Contact</a>
+            <div class="pt-4 border-t border-slate-700 flex flex-col space-y-3">
+                <a href="https://wa.me/237676685017" target="_blank" class="w-full text-center py-2.5 rounded-xl bg-emerald-600/20 border border-emerald-500/40 text-emerald-400 font-semibold text-sm">
+                    <i class="fa-brands fa-whatsapp mr-2"></i> WhatsApp Direct
+                </a>
+                <button onclick="toggleMobileMenu(); openRegisterModal();" class="w-full py-2.5 rounded-xl bg-amber-500 text-ubtaDarkBlue font-bold text-sm uppercase">
+                    Formulaire d'Inscription
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="accueil" class="relative hero-bg overflow-hidden pt-12 pb-20 lg:pt-20 lg:pb-32 border-b border-ubtaGold/20">
+        <!-- Ambient background glows -->
+        <div class="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-96 h-96 bg-amber-500/10 rounded-full blur-3xl pointer-events-none"></div>
+        <div class="absolute bottom-10 right-10 w-80 h-80 bg-blue-600/10 rounded-full blur-3xl pointer-events-none"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                
+                <!-- Left Text Column -->
+                <div class="lg:col-span-7 space-y-6 text-center lg:text-left">
+                    <div class="inline-flex items-center space-x-2 px-4 py-1.5 rounded-full bg-amber-500/10 border border-amber-500/30 text-amber-300 text-xs sm:text-sm font-semibold tracking-wide uppercase">
+                        <i class="fa-solid fa-cross"></i>
+                        <span>Grand Lancement Académique • École Biblique UBTA</span>
+                    </div>
+
+                    <h1 class="font-cinzel text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-white leading-tight">
+                        UNIVERS BIBLIQUE DE <br>
+                        <span class="gold-gradient-text">THÉOLOGIE AUTHENTIQUE</span>
+                    </h1>
+
+                    <p class="text-slate-300 text-base sm:text-lg max-w-2xl mx-auto lg:mx-0 font-light leading-relaxed">
+                        Formez-vous à la lumière des Écritures pour une foi inébranlable, un ministère d'impact et une transformation profonde du monde.
+                    </p>
+
+                    <!-- Motto Highlight Banner -->
+                    <div class="p-4 rounded-2xl glass-card border border-amber-500/30 max-w-xl mx-auto lg:mx-0">
+                        <p class="text-xs text-amber-400 font-bold uppercase tracking-widest mb-1">Notre Devise Fondatrice</p>
+                        <p class="font-cinzel font-bold text-lg sm:text-xl text-white tracking-wide">
+                            SAVOIR • TRANSFORMATION • UNIVERSALITÉ • UNITÉ
+                        </p>
+                        <p class="text-xs text-slate-300 mt-2 italic font-serif">
+                            « La Bible éclaire. Le savoir équipe. La vérité transforme. L'amour unifie. »
+                        </p>
+                    </div>
+
+                    <!-- Action Buttons -->
+                    <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 pt-4">
+                        <button onclick="openRegisterModal()" class="w-full sm:w-auto px-8 py-4 rounded-xl bg-gradient-to-r from-amber-500 via-yellow-500 to-amber-600 text-ubtaDarkBlue font-extrabold text-sm uppercase tracking-wider hover:scale-105 transition-all shadow-xl shadow-amber-500/20 flex items-center justify-center space-x-3">
+                            <i class="fa-solid fa-graduation-cap text-lg"></i>
+                            <span>Poser sa Candidature</span>
+                        </button>
+                        <a href="#programme" class="w-full sm:w-auto px-8 py-4 rounded-xl glass-card border border-amber-500/30 hover:border-amber-400 text-slate-200 font-semibold text-sm uppercase tracking-wider text-center hover:bg-slate-800/50 transition-all">
+                            Voir les programmes
+                        </a>
+                    </div>
+
+                    <!-- Direct Contact Quick Strip -->
+                    <div class="pt-4 flex flex-wrap items-center justify-center lg:justify-start gap-6 text-xs text-slate-300">
+                        <a href="tel:+237676685017" class="flex items-center space-x-2 hover:text-amber-400 transition-colors">
+                            <i class="fa-solid fa-phone text-amber-400"></i>
+                            <span>+237 676685017</span>
+                        </a>
+                        <span class="text-slate-600">•</span>
+                        <a href="https://wa.me/237676685017" target="_blank" class="flex items-center space-x-2 hover:text-emerald-400 transition-colors">
+                            <i class="fa-brands fa-whatsapp text-emerald-400"></i>
+                            <span>Assistance WhatsApp</span>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Right Mascot / Emblem Column -->
+                <div class="lg:col-span-5 flex flex-col items-center justify-center">
+                    <div class="relative w-full max-w-md aspect-square rounded-3xl p-1 bg-gradient-to-b from-amber-400 via-yellow-600/40 to-transparent shadow-2xl shadow-amber-500/10 group">
+                        <div class="w-full h-full bg-ubtaBlue rounded-[22px] overflow-hidden relative flex items-center justify-center p-6 text-center">
+                            
+                            <!-- Displaying Emblem Artwork -->
+                            <div class="space-y-4">
+                                <div class="w-32 h-32 mx-auto rounded-full bg-amber-500/10 border-2 border-amber-400 flex items-center justify-center shadow-lg shadow-amber-500/20">
+                                    <i class="fa-solid fa-earth-americas text-5xl text-amber-400"></i>
+                                </div>
+                                <h3 class="font-cinzel text-2xl font-bold text-white tracking-wide">ÉMBLEME UBTA</h3>
+                                <p class="text-xs text-amber-300 uppercase tracking-widest font-semibold">De la Parole à la Transformation du Monde</p>
+                                <p class="text-xs text-slate-300 italic px-4">
+                                    « Équiper chaque peuple, toute langue et toute nation dans la vérité pure des Saintes Écritures. »
+                                </p>
+                                <div class="pt-2">
+                                    <span class="inline-block px-3 py-1 rounded-full bg-amber-500/20 text-amber-300 text-[11px] font-mono">
+                                        Vision : Actes 19: 9-10
+                                    </span>
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Pillars & Devise Section -->
+    <section id="piliers" class="py-20 bg-ubtaBlue/50 relative border-b border-ubtaGold/10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-16 space-y-4">
+                <h2 class="text-xs uppercase tracking-widest font-bold text-amber-400">Les 4 Piliers de l'UBTA</h2>
+                <p class="font-cinzel text-3xl sm:text-4xl font-bold text-white">Une Formation Théologique Complète</p>
+                <div class="w-24 h-1 bg-gradient-to-r from-amber-500 to-yellow-300 mx-auto rounded-full"></div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <!-- Pillar 1 -->
+                <div class="glass-card p-8 rounded-2xl relative group hover:-translate-y-2 transition-all duration-300">
+                    <div class="w-14 h-14 rounded-xl bg-amber-500/20 border border-amber-500/40 text-amber-400 flex items-center justify-center text-2xl mb-6 group-hover:bg-amber-500 group-hover:text-ubtaDarkBlue transition-all">
+                        <i class="fa-solid fa-book-open"></i>
+                    </div>
+                    <h3 class="font-cinzel text-xl font-bold text-white mb-2">SAVOIR</h3>
+                    <p class="text-amber-400 text-xs uppercase tracking-wider font-semibold mb-3">S'ancrer dans la vérité</p>
+                    <p class="text-slate-300 text-sm leading-relaxed">
+                        Aquérir une compréhension profonde, rigoureuse et exégétique des Saintes Écritures pour bâtir des fondations doctrinales inébranlables.
+                    </p>
+                </div>
+
+                <!-- Pillar 2 -->
+                <div class="glass-card p-8 rounded-2xl relative group hover:-translate-y-2 transition-all duration-300">
+                    <div class="w-14 h-14 rounded-xl bg-amber-500/20 border border-amber-500/40 text-amber-400 flex items-center justify-center text-2xl mb-6 group-hover:bg-amber-500 group-hover:text-ubtaDarkBlue transition-all">
+                        <i class="fa-solid fa-fire"></i>
+                    </div>
+                    <h3 class="font-cinzel text-xl font-bold text-white mb-2">TRANSFORMATION</h3>
+                    <p class="text-amber-400 text-xs uppercase tracking-wider font-semibold mb-3">Changer les cœurs</p>
+                    <p class="text-slate-300 text-sm leading-relaxed">
+                        Passer de la connaissance théorique à une métamorphose spirituelle pratique, façonnant le caractère du disciple pour impacter la société.
+                    </p>
+                </div>
+
+                <!-- Pillar 3 -->
+                <div class="glass-card p-8 rounded-2xl relative group hover:-translate-y-2 transition-all duration-300">
+                    <div class="w-14 h-14 rounded-xl bg-amber-500/20 border border-amber-500/40 text-amber-400 flex items-center justify-center text-2xl mb-6 group-hover:bg-amber-500 group-hover:text-ubtaDarkBlue transition-all">
+                        <i class="fa-solid fa-globe"></i>
+                    </div>
+                    <h3 class="font-cinzel text-xl font-bold text-white mb-2">UNIVERSALITÉ</h3>
+                    <p class="text-amber-400 text-xs uppercase tracking-wider font-semibold mb-3">Équiper les nations</p>
+                    <p class="text-slate-300 text-sm leading-relaxed">
+                        Formez-vous pour répondre à l'Appel Mondial. Diffuser l'Évangile authentique sans distinction de frontière, de culture ni de race.
+                    </p>
+                </div>
+
+                <!-- Pillar 4 -->
+                <div class="glass-card p-8 rounded-2xl relative group hover:-translate-y-2 transition-all duration-300">
+                    <div class="w-14 h-14 rounded-xl bg-amber-500/20 border border-amber-500/40 text-amber-400 flex items-center justify-center text-2xl mb-6 group-hover:bg-amber-500 group-hover:text-ubtaDarkBlue transition-all">
+                        <i class="fa-solid fa-hands-holding-circle"></i>
+                    </div>
+                    <h3 class="font-cinzel text-xl font-bold text-white mb-2">UNITÉ</h3>
+                    <p class="text-amber-400 text-xs uppercase tracking-wider font-semibold mb-3">Unis en Christ</p>
+                    <p class="text-slate-300 text-sm leading-relaxed">
+                        Rassembler le Corps du Christ autour des vérités essentielles de la foi pour marcher d'un même esprit et accomplir la Grande Commission.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Graduations & Cursus Section -->
+    <section id="diplomes" class="py-20 relative overflow-hidden">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="text-center max-w-3xl mx-auto mb-16 space-y-4">
+                <h2 class="text-xs uppercase tracking-widest font-bold text-amber-400">Cursus & Diplômes Certifiants</h2>
+                <p class="font-cinzel text-3xl sm:text-4xl font-bold text-white">Vos Étapes de Graduation à l'UBTA</p>
+                <p class="text-slate-300 text-sm">Un parcours progressif adapté aux ministres de l'Évangile, responsables d'églises et passionnés de la Parole.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <!-- Level 1: 2e Année -->
+                <div class="glass-card rounded-2xl p-6 border-t-4 border-t-amber-500 flex flex-col justify-between hover:shadow-xl transition-all">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="px-3 py-1 rounded-full bg-amber-500/20 text-amber-300 text-xs font-bold font-mono">2ème Année</span>
+                            <i class="fa-solid fa-certificate text-amber-400 text-xl"></i>
+                        </div>
+                        <h3 class="font-cinzel text-lg font-bold text-white mb-2">Certification au Ministère Pastoral</h3>
+                        <p class="text-xs text-slate-300 leading-relaxed mb-4">
+                            Validation des compétences de base en théologie doctrinale, interprétation biblique et préparation aux fonctions pastorales.
+                        </p>
+                        <ul class="text-xs text-slate-300 space-y-2 mb-6">
+                            <li class="flex items-center space-x-2">
+                                <i class="fa-solid fa-check text-amber-400"></i>
+                                <span>Pneumatologie & Herméneutique</span>
+                            </li>
+                            <li class="flex items-center space-x-2">
+                                <i class="fa-solid fa-check text-amber-400"></i>
+                                <span>Christologie & Sotériologie</span>
+                            </li>
+                        </ul>
+                    </div>
+                    <button onclick="openRegisterModal('2eme Année - Certification Ministère Pastoral')" class="w-full py-2.5 rounded-xl bg-amber-500/20 hover:bg-amber-500 text-amber-300 hover:text-ubtaDarkBlue font-bold text-xs uppercase tracking-wider transition-all">
+                        Postuler à ce niveau
+                    </button>
+                </div>
+
+                <!-- Level 2: 3e Année -->
+                <div class="glass-card rounded-2xl p-6 border-t-4 border-t-yellow-400 flex flex-col justify-between hover:shadow-xl transition-all">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="px-3 py-1 rounded-full bg-yellow-400/20 text-yellow-300 text-xs font-bold font-mono">3ème Année</span>
+                            <i class="fa-solid fa-graduation-cap text-yellow-400 text-xl"></i>
+                        </div>
+                        <h3 class="font-cinzel text-lg font-bold text-white mb-2">Licence Théologique</h3>
+                        <p class="text-xs text-slate-300 leading-relaxed mb-4">
+                            Diplôme supérieur attestant de la maîtrise des outils homilétiques, apologétiques et eschatologiques pour l'enseignement.
+                        </p>
+                        <ul class="text-xs text-slate-300 space-y-2 mb-6">
+                            <li class="flex items-center space-x-2">
+                                <i class="fa-solid fa-check text-yellow-400"></i>
+                                <span>Homilétique & Prédication</span>
+                            </li>
+                            <li class="flex items-center space-x-2">
+                                <i class="fa-solid fa-check text-yellow-400"></i>
+                                <span>Apologétique & Eschatologie</span>
+                            </li>
+                        </ul>
+                    </div>
+                    <button onclick="openRegisterModal('3eme Année - Licence Théologique')" class="w-full py-2.5 rounded-xl bg-yellow-500/20 hover:bg-yellow-400 text-yellow-300 hover:text-ubtaDarkBlue font-bold text-xs uppercase tracking-wider transition-all">
+                        Postuler à ce niveau
+                    </button>
+                </div>
+
+                <!-- Level 3: Master 1 -->
+                <div class="glass-card rounded-2xl p-6 border-t-4 border-t-blue-500 flex flex-col justify-between hover:shadow-xl transition-all">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="px-3 py-1 rounded-full bg-blue-500/20 text-blue-300 text-xs font-bold font-mono">Master 1</span>
+                            <i class="fa-solid fa-clock text-blue-400 text-xl"></i>
+                        </div>
+                        <h3 class="font-cinzel text-lg font-bold text-white mb-1">Master 1 en Théologie</h3>
+                        <p class="text-xs text-blue-400 font-semibold mb-3">Durée : 14 Mois après Licence</p>
+                        <p class="text-xs text-slate-300 leading-relaxed mb-4">
+                            Approfondissement des aptitudes spirituelles, missiologiques et historiques de l'Église. Spécialisation ministérielle.
+                        </p>
+                        <ul class="text-xs text-slate-300 space-y-2 mb-6">
+                            <li class="flex items-center space-x-2">
+                                <i class="fa-solid fa-check text-blue-400"></i>
+                                <span>Aptitudes Théologiques Pratiques</span>
+                            </li>
+                            <li class="flex items-center space-x-2">
+                                <i class="fa-solid fa-check text-blue-400"></i>
+                                <span>Missiologie & Tabernacle</span>
+                            </li>
+                        </ul>
+                    </div>
+                    <button onclick="openRegisterModal('Master 1 (14 Mois)')" class="w-full py-2.5 rounded-xl bg-blue-500/20 hover:bg-blue-500 text-blue-300 hover:text-white font-bold text-xs uppercase tracking-wider transition-all">
+                        Postuler au Master 1
+                    </button>
+                </div>
+
+                <!-- Level 4: Master 2 -->
+                <div class="glass-card rounded-2xl p-6 border-t-4 border-t-amber-300 flex flex-col justify-between hover:shadow-xl transition-all">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="px-3 py-1 rounded-full bg-amber-300/20 text-amber-200 text-xs font-bold font-mono">Master 2</span>
+                            <i class="fa-solid fa-crown text-amber-300 text-xl"></i>
+                        </div>
+                        <h3 class="font-cinzel text-lg font-bold text-white mb-1">Master 2 Recherche</h3>
+                        <p class="text-xs text-amber-300 font-semibold mb-3">Durée : 20 Mois après Master 1</p>
+                        <p class="text-xs text-slate-300 leading-relaxed mb-4">
+                            Spécialisation de haut niveau, recherche académique approfondie, leadership apostolique et préparation au doctorat.
+                        </p>
+                        <ul class="text-xs text-slate-300 space-y-2 mb-6">
+                            <li class="flex items-center space-x-2">
+                                <i class="fa-solid fa-check text-amber-300"></i>
+                                <span>Recherche & Thèse Académique</span>
+                            </li>
+                            <li class="flex items-center space-x-2">
+                                <i class="fa-solid fa-check text-amber-300"></i>
+                                <span>Gouvernance & Haute Théologie</span>
+                            </li>
+                        </ul>
+                    </div>
+                    <button onclick="openRegisterModal('Master 2 (20 Mois)')" class="w-full py-2.5 rounded-xl bg-amber-300/20 hover:bg-amber-300 text-amber-200 hover:text-ubtaDarkBlue font-bold text-xs uppercase tracking-wider transition-all">
+                        Postuler au Master 2
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Academic Program Section -->
+    <section id="programme" class="py-20 bg-ubtaBlue/40 border-t border-b border-ubtaGold/10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row md:items-end justify-between mb-12">
+                <div class="space-y-3">
+                    <h2 class="text-xs uppercase tracking-widest font-bold text-amber-400">Programme Académique Officiel</h2>
+                    <p class="font-cinzel text-3xl sm:text-4xl font-bold text-white">Intitulé des Cours & Descriptifs</p>
+                </div>
+                <!-- Search bar for subjects -->
+                <div class="mt-6 md:mt-0 relative w-full md:w-80">
+                    <i class="fa-solid fa-magnifying-glass absolute left-4 top-1/2 -translate-y-1/2 text-slate-400"></i>
+                    <input type="text" id="course-search" oninput="filterCourses()" placeholder="Rechercher une matière..." class="w-full pl-11 pr-4 py-3 rounded-xl bg-slate-900 border border-slate-700 text-white text-sm focus:outline-none focus:border-amber-400 transition-all">
+                </div>
+            </div>
+
+            <!-- Year Tabs -->
+            <div class="flex flex-wrap gap-2 mb-8 border-b border-slate-700/60 pb-4">
+                <button onclick="switchYear('all')" id="tab-all" class="year-tab active-tab px-5 py-2.5 rounded-xl font-medium text-xs uppercase tracking-wider transition-all bg-amber-500 text-ubtaDarkBlue font-bold">
+                    Tous les cours
+                </button>
+                <button onclick="switchYear('1')" id="tab-1" class="year-tab px-5 py-2.5 rounded-xl font-medium text-xs uppercase tracking-wider transition-all text-slate-300 hover:bg-slate-800">
+                    1ère Année
+                </button>
+                <button onclick="switchYear('2')" id="tab-2" class="year-tab px-5 py-2.5 rounded-xl font-medium text-xs uppercase tracking-wider transition-all text-slate-300 hover:bg-slate-800">
+                    2ème Année
+                </button>
+                <button onclick="switchYear('3')" id="tab-3" class="year-tab px-5 py-2.5 rounded-xl font-medium text-xs uppercase tracking-wider transition-all text-slate-300 hover:bg-slate-800">
+                    3ème Année
+                </button>
+                <button onclick="switchYear('m1')" id="tab-m1" class="year-tab px-5 py-2.5 rounded-xl font-medium text-xs uppercase tracking-wider transition-all text-slate-300 hover:bg-slate-800">
+                    Master 1
+                </button>
+            </div>
+
+            <!-- Course Grid -->
+            <div id="courses-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Courses injected dynamically via Javascript -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Vision & Scripture Section -->
+    <section id="vision" class="py-20 relative bg-gradient-to-b from-ubtaDarkBlue via-ubtaBlue to-ubtaDarkBlue border-b border-ubtaGold/20">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            
+            <div class="w-16 h-16 rounded-full bg-amber-500/20 border-2 border-amber-400 flex items-center justify-center mx-auto mb-6 text-amber-400 text-2xl shadow-xl shadow-amber-500/20">
+                <i class="fa-solid fa-scroll"></i>
+            </div>
+
+            <h2 class="text-xs uppercase tracking-widest font-bold text-amber-400 mb-2">Ancrage Apostolique & Modèle Académique</h2>
+            <h3 class="font-cinzel text-3xl sm:text-4xl font-extrabold text-white mb-8">La Vision de l'École selon Actes 19: 9-10</h3>
+
+            <!-- Verse Box -->
+            <div class="glass-card p-8 sm:p-12 rounded-3xl border border-amber-500/40 relative shadow-2xl">
+                <i class="fa-solid fa-quote-left text-4xl text-amber-500/30 absolute top-6 left-6"></i>
+                
+                <p class="font-serif italic text-lg sm:text-xl text-amber-100 leading-relaxed mb-6 font-light">
+                    « Mais, quelques-uns s'étant endurcis et ayant refusé de croire, décriant la voie du Seigneur devant la multitude, Paul se retira d'eux, sépara les disciples, et enseigna chaque jour dans l'école d'un nommé Tyrannus. Cela dura deux ans, de sorte que tous ceux qui habitaient l'Asie, Juifs et Grecs, entendirent la parole du Seigneur. »
+                </p>
+
+                <div class="inline-block px-4 py-1.5 rounded-full bg-amber-500 text-ubtaDarkBlue font-bold text-xs uppercase tracking-widest">
+                    Actes des Apôtres 19: 9-10
+                </div>
+            </div>
+
+            <!-- Vision Explanation Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mt-12 text-left">
+                <div class="glass-card p-6 rounded-2xl">
+                    <h4 class="font-cinzel font-bold text-amber-400 text-base mb-2">1. La Séparation pour l'Enseignement</h4>
+                    <p class="text-xs text-slate-300 leading-relaxed">
+                        Comme l'apôtre Paul à Éphèse, l'UBTA offre un cadre sanctifié et rigoureux d'étude quotidienne pour former des disciples affermis.
+                    </p>
+                </div>
+                <div class="glass-card p-6 rounded-2xl">
+                    <h4 class="font-cinzel font-bold text-amber-400 text-base mb-2">2. L'École de Tyrannus</h4>
+                    <p class="text-xs text-slate-300 leading-relaxed">
+                        Un modèle d'école biblique active où la doctrine s'allie à la démonstration de l'Esprit pour impacter toute la contrée.
+                    </p>
+                </div>
+                <div class="glass-card p-6 rounded-2xl">
+                    <h4 class="font-cinzel font-bold text-amber-400 text-base mb-2">3. Un Impact Universel</h4>
+                    <p class="text-xs text-slate-300 leading-relaxed">
+                        « De sorte que tous entendirent la Parole ». Notre but ultime est de propager l'Évangile authentique dans toutes les nations.
+                    </p>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Founder Section -->
+    <section id="fondateur" class="py-20 bg-ubtaBlue/30 relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                
+                <!-- Image Column -->
+                <div class="lg:col-span-5 flex justify-center">
+                    <div class="relative w-full max-w-sm rounded-3xl overflow-hidden p-1 bg-gradient-to-tr from-amber-500 via-yellow-400 to-amber-700 shadow-2xl shadow-amber-500/20">
+                        <div class="w-full h-full bg-ubtaDarkBlue rounded-[22px] overflow-hidden p-4 text-center">
+                            
+                            <!-- Founder Photo Frame -->
+                            <div class="w-full aspect-[3/4] rounded-xl overflow-hidden bg-slate-800 relative mb-4 border border-amber-500/30 flex flex-col items-center justify-center">
+                                <!-- Styled Avatar Presentation -->
+                                <div class="w-32 h-32 rounded-full bg-amber-500/20 border-2 border-amber-400 flex items-center justify-center mb-3">
+                                    <i class="fa-solid fa-user-tie text-5xl text-amber-400"></i>
+                                </div>
+                                <span class="text-xs text-amber-300 font-bold uppercase tracking-widest">Photographie Officielle</span>
+                                <span class="text-[11px] text-slate-400 mt-1">Dr OKON JEAN LOUIS</span>
+                            </div>
+
+                            <h3 class="font-cinzel font-bold text-xl text-white">Dr OKON JEAN LOUIS</h3>
+                            <p class="text-xs text-amber-400 font-semibold uppercase tracking-wider mt-1">Fondateur & Directeur Général</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Bio & Message Column -->
+                <div class="lg:col-span-7 space-y-6">
+                    <div class="inline-flex items-center space-x-2 px-3 py-1 rounded-full bg-amber-500/10 border border-amber-500/30 text-amber-300 text-xs font-semibold uppercase">
+                        <i class="fa-solid fa-award"></i>
+                        <span>Mot du Fondateur</span>
+                    </div>
+
+                    <h2 class="font-cinzel text-3xl sm:text-4xl font-extrabold text-white leading-tight">
+                        « Transmettre la Vérité Pure pour Bâtir des Leaders Inébranlables »
+                    </h2>
+
+                    <p class="text-slate-300 text-sm sm:text-base leading-relaxed">
+                        Bienvenue à l'<strong>Univers Biblique de Théologie Authentique (UBTA)</strong>. Notre vision est d'offrir une formation théologique d'excellence, libre de tout compromis, ancrée fidèlement dans la Parole de Dieu. 
+                    </p>
+
+                    <p class="text-slate-300 text-sm sm:text-base leading-relaxed">
+                        Que vous soyez appelé au ministère pastoral, au service d'enseignement, à l'évangélisation, ou désireux de mûrir dans votre communion spirituelle, l'UBTA met à votre disposition un cursus structuré dispensé par des serviteurs de Dieu passionnés.
+                    </p>
+
+                    <div class="p-4 rounded-xl bg-amber-500/10 border-l-4 border-amber-500">
+                        <p class="text-xs text-amber-200 italic font-serif">
+                            « Notre mission est de transformer chaque étudiant en un ouvrier approuvé qui dispense droitement la parole de la vérité. »
+                        </p>
+                        <p class="text-xs font-bold text-amber-400 mt-2">— Dr OKON JEAN LOUIS</p>
+                    </div>
+
+                    <div class="pt-4 flex flex-wrap items-center gap-4">
+                        <button onclick="openRegisterModal()" class="px-6 py-3 rounded-xl bg-amber-500 text-ubtaDarkBlue font-bold text-xs uppercase tracking-wider hover:bg-amber-400 transition-all">
+                            Rejoindre l'École
+                        </button>
+                        <a href="https://wa.me/237676685017" target="_blank" class="px-6 py-3 rounded-xl bg-emerald-600/20 border border-emerald-500 text-emerald-400 font-semibold text-xs uppercase tracking-wider hover:bg-emerald-600 hover:text-white transition-all flex items-center space-x-2">
+                            <i class="fa-brands fa-whatsapp"></i>
+                            <span>Discuter avec le Dr OKON</span>
+                        </a>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Registration Section & Modal -->
+    <section id="inscription" class="py-20 relative bg-ubtaDarkBlue">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="glass-card rounded-3xl p-8 sm:p-12 border border-amber-500/30 shadow-2xl relative overflow-hidden">
+                
+                <div class="text-center max-w-2xl mx-auto mb-10 space-y-3">
+                    <span class="px-3 py-1 rounded-full bg-amber-500/20 text-amber-300 text-xs font-bold uppercase tracking-widest">Lancement Officiel</span>
+                    <h2 class="font-cinzel text-3xl font-extrabold text-white">Formulaire de Pré-Inscription UBTA</h2>
+                    <p class="text-xs text-slate-300">Remplissez le formulaire ci-dessous pour postuler. Notre équipe académique prendra directement contact avec vous.</p>
+                </div>
+
+                <form id="registration-form" onsubmit="handleRegistrationSubmit(event)" class="space-y-6">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                        <div>
+                            <label class="block text-xs font-semibold uppercase text-slate-300 mb-2">Nom & Prénoms *</label>
+                            <input type="text" id="reg-fullname" required placeholder="Ex: Jean Paul Ngana" class="w-full px-4 py-3 rounded-xl bg-slate-900 border border-slate-700 text-white text-sm focus:outline-none focus:border-amber-400">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold uppercase text-slate-300 mb-2">Téléphone / WhatsApp *</label>
+                            <input type="tel" id="reg-phone" required placeholder="Ex: +237 676685017" class="w-full px-4 py-3 rounded-xl bg-slate-900 border border-slate-700 text-white text-sm focus:outline-none focus:border-amber-400">
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                        <div>
+                            <label class="block text-xs font-semibold uppercase text-slate-300 mb-2">Adresse Email</label>
+                            <input type="email" id="reg-email" placeholder="votre.email@exemple.com" class="w-full px-4 py-3 rounded-xl bg-slate-900 border border-slate-700 text-white text-sm focus:outline-none focus:border-amber-400">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold uppercase text-slate-300 mb-2">Niveau Souhaité *</label>
+                            <select id="reg-level" required class="w-full px-4 py-3 rounded-xl bg-slate-900 border border-slate-700 text-white text-sm focus:outline-none focus:border-amber-400">
+                                <option value="1ère Année - Fondements Théologiques">1ère Année - Fondements Théologiques</option>
+                                <option value="2ème Année - Certification Ministère Pastoral">2ème Année - Certification au Ministère Pastoral</option>
+                                <option value="3ème Année - Licence Théologique">3ème Année - Licence Théologique</option>
+                                <option value="Master 1 (14 Mois)">Master 1 en Théologie (14 mois)</option>
+                                <option value="Master 2 (20 Mois)">Master 2 Recherche (20 mois)</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-semibold uppercase text-slate-300 mb-2">Motivation / Message personnel</label>
+                        <textarea id="reg-message" rows="3" placeholder="Parlez-nous brièvement de votre appel ou de votre motivation..." class="w-full px-4 py-3 rounded-xl bg-slate-900 border border-slate-700 text-white text-sm focus:outline-none focus:border-amber-400"></textarea>
+                    </div>
+
+                    <div class="pt-2 flex flex-col sm:flex-row items-center justify-between gap-4">
+                        <button type="submit" class="w-full sm:w-auto px-8 py-4 rounded-xl bg-gradient-to-r from-amber-500 via-yellow-500 to-amber-600 text-ubtaDarkBlue font-extrabold text-sm uppercase tracking-wider hover:brightness-110 transition-all shadow-xl shadow-amber-500/20">
+                            Envoyer ma Demande via WhatsApp
+                        </button>
+                        <p class="text-xs text-slate-400 flex items-center space-x-2">
+                            <i class="fa-solid fa-lock text-amber-400"></i>
+                            <span>Données sécurisées & traitement direct.</span>
+                        </p>
+                    </div>
+                </form>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Modal Form overlay for global trigger -->
+    <div id="register-modal" class="fixed inset-0 z-50 hidden bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="glass-card w-full max-w-2xl rounded-3xl p-6 sm:p-8 border border-amber-500/40 relative max-h-[90vh] overflow-y-auto">
+            <button onclick="closeRegisterModal()" class="absolute top-4 right-4 w-10 h-10 rounded-full bg-slate-800 text-slate-300 hover:text-white flex items-center justify-center text-lg">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+            <h3 class="font-cinzel text-2xl font-bold text-white mb-2">Inscription UBTA</h3>
+            <p class="text-xs text-amber-400 mb-6" id="modal-level-title">Sélectionnez votre cursus</p>
+            
+            <form onsubmit="handleModalSubmit(event)" class="space-y-4">
+                <div>
+                    <label class="block text-xs font-semibold uppercase text-slate-300 mb-1">Nom Complet *</label>
+                    <input type="text" id="modal-fullname" required class="w-full px-4 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-white text-sm">
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold uppercase text-slate-300 mb-1">Téléphone / WhatsApp *</label>
+                    <input type="tel" id="modal-phone" required class="w-full px-4 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-white text-sm">
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold uppercase text-slate-300 mb-1">Programme Sélectionné *</label>
+                    <input type="text" id="modal-selected-level" readonly class="w-full px-4 py-2.5 rounded-xl bg-slate-800 border border-amber-500/30 text-amber-300 font-bold text-sm">
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold uppercase text-slate-300 mb-1">Remarques ou Questions</label>
+                    <textarea id="modal-notes" rows="2" class="w-full px-4 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-white text-sm"></textarea>
+                </div>
+                <button type="submit" class="w-full py-3 rounded-xl bg-amber-500 text-ubtaDarkBlue font-bold text-xs uppercase tracking-wider hover:bg-amber-400 transition-all">
+                    Confirmer & Ouvrir WhatsApp
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- FAQ Section -->
+    <section class="py-20 bg-ubtaBlue/20 border-t border-ubtaGold/10">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12">
+                <h2 class="text-xs uppercase tracking-widest font-bold text-amber-400 mb-2">Foire Aux Questions</h2>
+                <h3 class="font-cinzel text-3xl font-bold text-white">Questions Fréquentes sur l'UBTA</h3>
+            </div>
+
+            <div class="space-y-4">
+                <!-- FAQ 1 -->
+                <div class="glass-card rounded-2xl p-6 cursor-pointer" onclick="toggleFaq(1)">
+                    <div class="flex items-center justify-between">
+                        <h4 class="font-bold text-white text-sm sm:text-base">Quelles sont les conditions d'admission à l'UBTA ?</h4>
+                        <i id="faq-icon-1" class="fa-solid fa-chevron-down text-amber-400 transition-transform"></i>
+                    </div>
+                    <p id="faq-text-1" class="hidden text-xs sm:text-sm text-slate-300 mt-4 leading-relaxed border-t border-slate-700/60 pt-4">
+                        L'admission est ouverte à toute personne née de nouveau, ayant la soif de comprendre les Écritures et de servir Dieu. Aucun niveau théologique préalable n'est requis pour la 1ère année.
+                    </p>
+                </div>
+
+                <!-- FAQ 2 -->
+                <div class="glass-card rounded-2xl p-6 cursor-pointer" onclick="toggleFaq(2)">
+                    <div class="flex items-center justify-between">
+                        <h4 class="font-bold text-white text-sm sm:text-base">Quelles sont les durées des cycles Master ?</h4>
+                        <i id="faq-icon-2" class="fa-solid fa-chevron-down text-amber-400 transition-transform"></i>
+                    </div>
+                    <p id="faq-text-2" class="hidden text-xs sm:text-sm text-slate-300 mt-4 leading-relaxed border-t border-slate-700/60 pt-4">
+                        Le Master 1 s'effectue en 14 mois d'enseignements intensifs après la Licence Théologique. Le Master 2 dure 20 mois après le Master 1 avec la rédaction d'un mémoire de recherche.
+                    </p>
+                </div>
+
+                <!-- FAQ 3 -->
+                <div class="glass-card rounded-2xl p-6 cursor-pointer" onclick="toggleFaq(3)">
+                    <div class="flex items-center justify-between">
+                        <h4 class="font-bold text-white text-sm sm:text-base">Est-il possible de suivre les cours à distance ?</h4>
+                        <i id="faq-icon-3" class="fa-solid fa-chevron-down text-amber-400 transition-transform"></i>
+                    </div>
+                    <p id="faq-text-3" class="hidden text-xs sm:text-sm text-slate-300 mt-4 leading-relaxed border-t border-slate-700/60 pt-4">
+                        Oui, l'UBTA propose des modalités flexibles combinant présences en classe et supports académiques à distance adaptés aux professionnels et serviteurs en activité.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer & Contact Section -->
+    <footer id="contact" class="bg-ubtaDarkBlue border-t border-ubtaGold/20 pt-16 pb-12 text-slate-400 text-xs">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 mb-12">
+                
+                <!-- Col 1: About -->
+                <div class="space-y-4">
+                    <div class="flex items-center space-x-3">
+                        <div class="w-10 h-10 rounded-full bg-amber-500/20 border border-amber-400 flex items-center justify-center text-amber-400">
+                            <i class="fa-solid fa-book-bible text-lg"></i>
+                        </div>
+                        <span class="font-cinzel font-bold text-lg text-amber-400">UBTA</span>
+                    </div>
+                    <p class="text-slate-300 leading-relaxed">
+                        Univers Biblique de Théologie Authentique. De la Parole à la Transformation du Monde.
+                    </p>
+                    <p class="text-amber-300 font-serif italic">
+                        "Savoir - Transformation - Universalité - Unité"
+                    </p>
+                </div>
+
+                <!-- Col 2: Navigation -->
+                <div>
+                    <h4 class="font-cinzel font-bold text-white text-sm uppercase tracking-wider mb-4">Liens Rapides</h4>
+                    <ul class="space-y-2">
+                        <li><a href="#accueil" class="hover:text-amber-400 transition-colors">Accueil</a></li>
+                        <li><a href="#piliers" class="hover:text-amber-400 transition-colors">Devise & Piliers</a></li>
+                        <li><a href="#diplomes" class="hover:text-amber-400 transition-colors">Graduations & Cursus</a></li>
+                        <li><a href="#programme" class="hover:text-amber-400 transition-colors">Programme des Enseignements</a></li>
+                        <li><a href="#fondateur" class="hover:text-amber-400 transition-colors">Dr OKON JEAN LOUIS</a></li>
+                    </ul>
+                </div>
+
+                <!-- Col 3: Contact Info -->
+                <div>
+                    <h4 class="font-cinzel font-bold text-white text-sm uppercase tracking-wider mb-4">Secrétariat Académique</h4>
+                    <ul class="space-y-3">
+                        <li class="flex items-start space-x-3">
+                            <i class="fa-solid fa-phone text-amber-400 mt-1"></i>
+                            <div>
+                                <span class="block text-slate-300 font-medium">Téléphone Officiel</span>
+                                <a href="tel:+237676685017" class="hover:text-amber-400 transition-colors">+237 676685017</a>
+                                <button onclick="copyToClipboard('237676685017', 'Numéro de téléphone copié !')" class="ml-2 text-[10px] text-amber-400 underline">Copier</button>
+                            </div>
+                        </li>
+                        <li class="flex items-start space-x-3">
+                            <i class="fa-brands fa-whatsapp text-emerald-400 mt-1"></i>
+                            <div>
+                                <span class="block text-slate-300 font-medium">WhatsApp direct</span>
+                                <a href="https://wa.me/237676685017" target="_blank" class="hover:text-emerald-400 transition-colors">+237 676685017</a>
+                            </div>
+                        </li>
+                        <li class="flex items-start space-x-3">
+                            <i class="fa-solid fa-user-tie text-amber-400 mt-1"></i>
+                            <div>
+                                <span class="block text-slate-300 font-medium">Direction Générale</span>
+                                <span>Dr OKON JEAN LOUIS</span>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Col 4: Quick Action -->
+                <div class="space-y-4">
+                    <h4 class="font-cinzel font-bold text-white text-sm uppercase tracking-wider mb-2">Rejoindre la Promotion</h4>
+                    <p class="text-slate-300">Inscrivez-vous dès aujourd'hui pour participer au grand lancement de l'UBTA.</p>
+                    <button onclick="openRegisterModal()" class="w-full py-3 rounded-xl bg-amber-500 text-ubtaDarkBlue font-extrabold text-xs uppercase tracking-wider hover:bg-amber-400 transition-all shadow-lg">
+                        S'inscrire Maintenant
+                    </button>
+                </div>
+
+            </div>
+
+            <!-- Bottom Copyright -->
+            <div class="border-t border-slate-800 pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-slate-400 text-[11px]">
+                <p>&copy; 2026 Univers Biblique de Théologie Authentique (UBTA). Tous droits réservés.</p>
+                <p>Vision : Actes 19: 9-10 • De la Parole à la Transformation du Monde</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Floating WhatsApp Button -->
+    <a href="https://wa.me/237676685017" target="_blank" class="fixed bottom-6 left-6 z-40 w-14 h-14 rounded-full bg-emerald-500 text-white flex items-center justify-center text-2xl shadow-2xl hover:scale-110 transition-transform shadow-emerald-500/40">
+        <i class="fa-brands fa-whatsapp"></i>
+    </a>
+
+    <!-- Application JavaScript Logic -->
+    <script>
+        // Data structure for Courses
+        const coursesData = [
+            // 1ère Année
+            { year: '1', title: 'Prolégomènes', desc: 'Introduction générale et principes fondamentaux de la théologie.', icon: 'fa-book-atlas' },
+            { year: '1', title: 'Théisme', desc: 'Étude de l\'existence, de la nature et des attributs de Dieu.', icon: 'fa-sun' },
+            { year: '1', title: 'Bibliologie', desc: 'Étude de la Bible : inspiration, canonisation et transmission.', icon: 'fa-bible' },
+            { year: '1', title: 'Angélologie', desc: 'Étude de la doctrine des anges (fidèles et déchus).', icon: 'fa-feather' },
+            { year: '1', title: 'Anthropologie et Hamartiologie', desc: 'Étude de la nature humaine et théologie du péché.', icon: 'fa-users' },
+            { year: '1', title: 'Ecclésiologie', desc: 'Étude de l\'Église : sa nature, sa structure et sa mission.', icon: 'fa-church' },
+
+            // 2ème Année
+            { year: '2', title: 'Pneumatologie', desc: 'Étude de la personne et de l\'œuvre du Saint-Esprit.', icon: 'fa-fire-flame-curved' },
+            { year: '2', title: 'Herméneutique', desc: 'Règles, principes et méthodes d\'interprétation des textes bibliques.', icon: 'fa-magnifying-glass-location' },
+            { year: '2', title: 'Christologie', desc: 'Étude de la personne, de la double nature et de l\'œuvre de Jésus-Christ.', icon: 'fa-cross' },
+            { year: '2', title: 'Sotériologie', desc: 'Étude théologique du salut et de la rédemption.', icon: 'fa-hands-praying' },
+
+            // 3ème Année
+            { year: '3', title: 'Homilétique', desc: 'Art de préparer, structurer et prêcher des sermons.', icon: 'fa-bullhorn' },
+            { year: '3', title: 'Eschatologie', desc: 'Étude des prophéties bibliques et des événements de la fin des temps.', icon: 'fa-hourglass-half' },
+            { year: '3', title: 'Religions comparées', desc: 'Analyse et comparaison du christianisme avec les autres religions mondiales.', icon: 'fa-scale-balanced' },
+            { year: '3', title: 'Théologie', desc: 'Approfondissement des systèmes doctrinaux et de la pensée théologique.', icon: 'fa-graduation-cap' },
+            { year: '3', title: 'Apologétique', desc: 'Défense rationnelle et théologique de la foi chrétienne.', icon: 'fa-shield-halved' },
+
+            // Master 1
+            { year: 'm1', title: 'Histoire de l\'Église', desc: 'Évolution historique du christianisme, de l\'Église primitive à nos jours.', icon: 'fa-monument' },
+            { year: 'm1', title: 'Missiologie', desc: 'Théologie, stratégies et histoire des missions chrétiennes.', icon: 'fa-globe-africa' },
+            { year: 'm1', title: 'Aptitude Théologique : Prière', desc: 'Théologie de la prière, vie spirituelle et communion avec Dieu.', icon: 'fa-hands' },
+            { year: 'm1', title: 'Aptitude Théologique : Esprit de Dieu', desc: 'Dimension spirituelle, discernement et manifestation du divin.', icon: 'fa-wind' },
+            { year: 'm1', title: 'Aptitude Théologique : Moralité et lois cérémonielles', desc: 'Analyse de la loi mosaïque, éthique chrétienne et rituels anciens.', icon: 'fa-scroll' },
+            { year: 'm1', title: 'Aptitude Théologique : Tabernacle', desc: 'Typologie et symbolisme théologique de la demeure de Dieu.', icon: 'fa-synagogue' },
+            { year: 'm1', title: 'Spécialisation', desc: 'Choix et orientation sur une branche théologique spécifique.', icon: 'fa-diagram-project' }
+        ];
+
+        let currentYearFilter = 'all';
+
+        // Render Courses
+        function renderCourses() {
+            const grid = document.getElementById('courses-grid');
+            const searchVal = document.getElementById('course-search').value.toLowerCase();
+            
+            grid.innerHTML = '';
+
+            const filtered = coursesData.filter(c => {
+                const matchesYear = (currentYearFilter === 'all') || (c.year === currentYearFilter);
+                const matchesSearch = c.title.toLowerCase().includes(searchVal) || c.desc.toLowerCase().includes(searchVal);
+                return matchesYear && matchesSearch;
+            });
+
+            if (filtered.length === 0) {
+                grid.innerHTML = `
+                    <div class="col-span-full text-center py-12 glass-card rounded-2xl">
+                        <i class="fa-solid fa-folder-open text-4xl text-amber-500/40 mb-3"></i>
+                        <p class="text-slate-300 font-medium">Aucun cours ne correspond à votre recherche.</p>
+                    </div>
+                `;
+                return;
+            }
+
+            filtered.forEach(c => {
+                let badgeLabel = '';
+                let badgeColor = '';
+                
+                if (c.year === '1') { badgeLabel = '1ère Année'; badgeColor = 'bg-slate-700 text-slate-200'; }
+                else if (c.year === '2') { badgeLabel = '2ème Année'; badgeColor = 'bg-amber-500/20 text-amber-300'; }
+                else if (c.year === '3') { badgeLabel = '3ème Année'; badgeColor = 'bg-yellow-500/20 text-yellow-300'; }
+                else if (c.year === 'm1') { badgeLabel = 'Master 1'; badgeColor = 'bg-blue-500/20 text-blue-300'; }
+
+                const card = document.createElement('div');
+                card.className = 'glass-card p-6 rounded-2xl flex flex-col justify-between hover:border-amber-400/50 transition-all group';
+                card.innerHTML = `
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="px-2.5 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider ${badgeColor}">${badgeLabel}</span>
+                            <i class="fa-solid ${c.icon} text-amber-400 text-lg group-hover:scale-110 transition-transform"></i>
+                        </div>
+                        <h3 class="font-cinzel font-bold text-lg text-white mb-2">${c.title}</h3>
+                        <p class="text-xs text-slate-300 leading-relaxed">${c.desc}</p>
+                    </div>
+                    <div class="mt-6 pt-4 border-t border-slate-700/50 flex items-center justify-between text-[11px] text-amber-400 font-semibold">
+                        <span>UBTA Académique</span>
+                        <i class="fa-solid fa-angle-right"></i>
+                    </div>
+                `;
+                grid.appendChild(card);
+            });
+        }
+
+        // Switch Year Tabs
+        function switchYear(year) {
+            currentYearFilter = year;
+            document.querySelectorAll('.year-tab').forEach(btn => {
+                btn.className = 'year-tab px-5 py-2.5 rounded-xl font-medium text-xs uppercase tracking-wider transition-all text-slate-300 hover:bg-slate-800';
+            });
+            const activeBtn = document.getElementById(`tab-${year}`);
+            if (activeBtn) {
+                activeBtn.className = 'year-tab active-tab px-5 py-2.5 rounded-xl font-bold text-xs uppercase tracking-wider transition-all bg-amber-500 text-ubtaDarkBlue shadow-md';
+            }
+            renderCourses();
+        }
+
+        function filterCourses() {
+            renderCourses();
+        }
+
+        // Navigation mobile menu
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobile-menu');
+            menu.classList.toggle('hidden');
+        }
+
+        // FAQ Toggle
+        function toggleFaq(id) {
+            const text = document.getElementById(`faq-text-${id}`);
+            const icon = document.getElementById(`faq-icon-${id}`);
+            text.classList.toggle('hidden');
+            icon.classList.toggle('rotate-180');
+        }
+
+        // Register Modal handlers
+        function openRegisterModal(levelName = '') {
+            const modal = document.getElementById('register-modal');
+            const levelInput = document.getElementById('modal-selected-level');
+            const title = document.getElementById('modal-level-title');
+            
+            if (levelName) {
+                levelInput.value = levelName;
+                title.innerText = `Inscription pour : ${levelName}`;
+            } else {
+                levelInput.value = "1ère Année - Fondements Théologiques";
+                title.innerText = "Sélectionnez votre cursus";
+            }
+            modal.classList.remove('hidden');
+        }
+
+        function closeRegisterModal() {
+            document.getElementById('register-modal').classList.add('hidden');
+        }
+
+        // Handle Registration Form Submissions via WhatsApp redirect
+        function handleRegistrationSubmit(event) {
+            event.preventDefault();
+            const name = document.getElementById('reg-fullname').value;
+            const phone = document.getElementById('reg-phone').value;
+            const email = document.getElementById('reg-email').value;
+            const level = document.getElementById('reg-level').value;
+            const message = document.getElementById('reg-message').value;
+
+            const whatsappText = `*PRE-INSCRIPTION UBTA*\n\n` +
+                `*Nom complet :* ${name}\n` +
+                `*Téléphone :* ${phone}\n` +
+                `*Email :* ${email || 'Non renseigné'}\n` +
+                `*Niveau d'étude :* ${level}\n` +
+                `*Motivation :* ${message || 'Aucune'}\n\n` +
+                `_Message envoyé depuis le site officiel UBTA_`;
+
+            const encoded = encodeURIComponent(whatsappText);
+            window.open(`https://wa.me/237676685017?text=${encoded}`, '_blank');
+            showToast("Redirection vers le WhatsApp du Secrétariat UBTA...");
+        }
+
+        function handleModalSubmit(event) {
+            event.preventDefault();
+            const name = document.getElementById('modal-fullname').value;
+            const phone = document.getElementById('modal-phone').value;
+            const level = document.getElementById('modal-selected-level').value;
+            const notes = document.getElementById('modal-notes').value;
+
+            const whatsappText = `*INSCRIPTION UBTA*\n\n` +
+                `*Nom complet :* ${name}\n` +
+                `*Téléphone :* ${phone}\n` +
+                `*Niveau sélectionné :* ${level}\n` +
+                `*Notes :* ${notes || 'N/A'}`;
+
+            const encoded = encodeURIComponent(whatsappText);
+            closeRegisterModal();
+            window.open(`https://wa.me/237676685017?text=${encoded}`, '_blank');
+            showToast("Redirection vers WhatsApp...");
+        }
+
+        // Copy to clipboard helper
+        function copyToClipboard(text, msg) {
+            const textarea = document.createElement('textarea');
+            textarea.value = text;
+            document.body.appendChild(textarea);
+            textarea.select();
+            document.execCommand('copy');
+            document.body.removeChild(textarea);
+            showToast(msg);
+        }
+
+        // Custom Toast Notification
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            const toastMsg = document.getElementById('toast-message');
+            toastMsg.innerText = message;
+            toast.classList.remove('translate-y-20', 'opacity-0');
+            toast.classList.add('translate-y-0', 'opacity-100');
+            setTimeout(() => {
+                toast.classList.remove('translate-y-0', 'opacity-100');
+                toast.classList.add('translate-y-20', 'opacity-0');
+            }, 3000);
+        }
+
+        // Initial Load
+        window.onload = function() {
+            renderCourses();
+        };
+    </script>
+</body>
+</html>
